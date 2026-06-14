@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chorale Italienne de l'Association Dante Alighieri</title>
+    <style>
+        :root {
+            --pastel-pink: #ffd1dc;
+            --pastel-blue: #b5e8f3;
+            --pastel-lavender: #e6e6fa;
+            --pastel-mint: #d4f1f4;
+            --pastel-peach: #ffdab9;
+            --soft-gray: #f5f5f5;
+            --dark-text: #1a237e;
+            --light-text: #666;
+            --light-blue: #e3f2fd;
+            --dark-blue: #0d47a1;
+        }
+        
+        body {
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            background-color: var(--soft-gray);
+            margin: 0;
+            padding: 0;
+            color: var(--dark-text);
+        }
+        
+        header {
+            background: linear-gradient(to right, var(--pastel-pink), var(--pastel-lavender));
+            color: var(--dark-text);
+            text-align: center;
+            padding: 2.5rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex: 1;
+            justify-content: center;
+        }
+        
+        .header-title {
+            text-align: center;
+        }
+        
+        .header-title h1 {
+            margin: 0;
+            font-size: 2.8rem;
+            font-weight: 700;
+            text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.5);
+            color: #5d4037;
+        }
+        
+        .header-title .subtitle {
+            font-style: italic;
+            font-size: 1.3rem;
+            margin-top: 0.5rem;
+            color: var(--light-text);
+        }
+        
+        .chorale-photo {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 3px solid var(--dark-blue);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        
+        .song-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+        
+        .song-card {
+            background: var(--light-blue);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 3px solid var(--dark-blue);
+            padding: 1.5rem;
+        }
+        
+        .song-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+        }
+        
+        .song-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .song-text-info {
+            flex: 1;
+        }
+        
+        .song-title {
+            font-size: 1.6rem;
+            margin: 0 0 0.3rem 0;
+            color: var(--dark-text);
+            font-weight: 600;
+        }
+        
+        .song-singer {
+            font-style: italic;
+            color: var(--dark-text);
+            margin: 0 0 0.5rem 0;
+            font-size: 1.1rem;
+        }
+        
+        .song-cover {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid var(--pastel-lavender);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .song-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            margin-top: 1rem;
+        }
+        
+        .song-links a {
+            color: var(--dark-text);
+            text-decoration: none;
+            padding: 0.6rem 1rem;
+            background: var(--pastel-peach);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            text-align: center;
+            border: 1px solid black;
+        }
+        
+        .song-links a:hover {
+            background: var(--pastel-pink);
+            transform: scale(1.02);
+        }
+        
+        .lyrics-link {
+            display: block;
+            margin: 1rem auto 0;
+            width: fit-content;
+            color: #8b4513;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            background: var(--pastel-lavender);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border: 1px solid black;
+        }
+        
+        .lyrics-link:hover {
+            background: var(--pastel-blue);
+            color: var(--dark-text);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background: linear-gradient(to right, var(--pastel-mint), var(--pastel-peach));
+            color: var(--dark-text);
+            margin-top: 2.5rem;
+            font-style: italic;
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header-content {
+                flex-direction: column;
+            }
+            
+            .chorale-photo {
+                width: 120px;
+                height: 120px;
+                margin-top: 1rem;
+            }
+            
+            .song-grid {
+                grid-template-columns: 1fr;
+            }
+            h1 {
+                font-size: 2.2rem;
+            }
+            .song-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .song-cover {
+                width: 100%;
+                height: auto;
+                max-height: 200px;
+                margin-top: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="header-title">
+                <h1>Chorale Italienne</h1>
+                <p class="subtitle">de l'Association Dante Alighieri</p>
+            </div>
+            <img src="Photo_chorale.jpeg" alt="Photo de la Chorale" class="chorale-photo">
+        </div>
+    </header>
+    <main>
+        <div class="song-grid">
+            <!-- Perdono -->
+            <div class="song-card">
+                <div class="song-header">
+                    <div class="song-text-info">
+                        <h2 class="song-title">Perdono</h2>
+                        <p class="song-singer">Caterina Caselli</p>
+                    </div>
+                    <img src="Perdono.jpeg" alt="Pochette de Perdono" class="song-cover">
+                </div>
+                <div class="song-links">
+                    <a href="https://www.youtube.com/watch?v=PYVMUbYFdyw" target="_blank">Écouter la chanson</a>
+                    <a href="https://www.youtube.com/watch?v=QdzKydC3Yfk" target="_blank">Base musicale</a>
+                </div>
+                <a href="Perdono.pdf" class="lyrics-link" target="_blank">Paroles (PDF)</a>
+            </div>
+
+            <!-- Erba di casa mia -->
+            <div class="song-card">
+                <div class="song-header">
+                    <div class="song-text-info">
+                        <h2 class="song-title">Erba di casa mia</h2>
+                        <p class="song-singer">Massimo Ranieri</p>
+                    </div>
+                    <img src="Erba di casa mia.jpeg" alt="Pochette de Erba di casa mia" class="song-cover">
+                </div>
+                <div class="song-links">
+                    <a href="https://www.youtube.com/watch?v=cVF3rl_h5ZM" target="_blank">Écouter la chanson</a>
+                    <a href="https://www.youtube.com/watch?v=g08WCVu6Jqw" target="_blank">Base musicale</a>
+                </div>
+                <a href="Erba di casa mia.pdf" class="lyrics-link" target="_blank">Paroles (PDF)</a>
+            </div>
+
+            <!-- Fin che la barca va -->
+            <div class="song-card">
+                <div class="song-header">
+                    <div class="song-text-info">
+                        <h2 class="song-title">Fin che la barca va</h2>
+                        <p class="song-singer">Orietta Berti</p>
+                    </div>
+                    <img src="Fin che la barca va.jpeg" alt="Pochette de Fin che la barca va" class="song-cover">
+                </div>
+                <div class="song-links">
+                    <a href="https://www.youtube.com/watch?v=zYwtkNRLVS8" target="_blank">Écouter la chanson</a>
+                    <a href="https://www.youtube.com/watch?v=hQMRZBrKdpg" target="_blank">Base musicale</a>
+                </div>
+                <a href="Fin che la barca va.pdf" class="lyrics-link" target="_blank">Paroles (PDF)</a>
+            </div>
+
+            <!-- Astro del ciel -->
+            <div class="song-card">
+                <div class="song-header">
+                    <div class="song-text-info">
+                        <h2 class="song-title">Astro del ciel</h2>
+                        <p class="song-singer">Canto natalizio</p>
+                    </div>
+                    <img src="Astro del ciel.jpeg" alt="Pochette de Astro del ciel" class="song-cover">
+                </div>
+                <div class="song-links">
+                    <a href="https://www.youtube.com/watch?v=GyqbfMeounA&list=RDGyqbfMeounA&start_radio=1" target="_blank">Écouter la chanson</a>
+                    <a href="Astro del ciel.mp3" target="_blank">Base musicale (MP3)</a>
+                </div>
+                <a href="Astro del ciel.pdf" class="lyrics-link" target="_blank">Paroles (PDF)</a>
+            </div>
+
+            <!-- L’essenziale -->
+            <div class="song-card">
+                <div class="song-header">
+                    <div class="song-text-info">
+                        <h2 class="song-title">L’essenziale</h2>
+                        <p class="song-singer">Marco Mengoni</p>
+                    </div>
+                    <img src="L’essenziale.jpeg" alt="Pochette de L’essenziale" class="song-cover">
+                </div>
+                <div class="song-links">
+                    <a href="https://www.youtube.com/watch?v=unRjK82bDLw" target="_blank">Écouter la chanson</a>
+                    <a href="https://www.youtube.com/watch?v=F9gL36tFcDc&list=RDF9gL36tFcDc&start_radio=1" target="_blank">Base musicale</a>
+                </div>
+                <a href="L’essenziale.pdf" class="lyrics-link" target="_blank">Paroles (PDF)</a>
+            </div>
+
+            <!-- Quattro amici al bar -->
+            <div class="song-card">
+                <div class="song-header">
+                    <div class="song-text-info">
+                        <h2 class="song-title">Quattro amici al bar</h2>
+                        <p class="song-singer">Gino Paoli</p>
+                    </div>
+                    <img src="Quattro amici al bar.jpeg" alt="Pochette de Quattro amici al bar" class="song-cover">
+                </div>
+                <div class="song-links">
+                    <a href="https://www.youtube.com/watch?v=u3-7w23qC_I" target="_blank">Écouter la chanson</a>
+                    <a href="https://www.youtube.com/watch?v=_AX76vmfgtY" target="_blank">Base musicale</a>
+                </div>
+                <a href="Quattro amici al bar.pdf" class="lyrics-link" target="_blank">Paroles (PDF)</a>
+            </div>
+
+            <!-- Adesso tu -->
+            <div class="song-card">
+                <div class="song-header">
+                    <div class="song-text-info">
+                        <h2 class="song-title">Adesso tu</h2>
+                        <p class="song-singer">Eros Ramazzotti</p>
+                    </div>
+                    <img src="Adesso tu.jpeg" alt="Pochette de Adesso tu" class="song-cover">
+                </div>
+                <div class="song-links">
+                    <a href="https://www.youtube.com/watch?v=Wx3R0vUDG68" target="_blank">Écouter la chanson</a>
+                    <a href="https://www.youtube.com/watch?v=nWLUv2dkwGQ" target="_blank">Base musicale</a>
+                </div>
+                <a href="Adesso tu.pdf" class="lyrics-link" target="_blank">Paroles (PDF)</a>
+            </div>
+
+            <!-- Meravigliosa creatura -->
+            <div class="song-card">
+                <div class="song-header">
+                    <div class="song-text-info">
+                        <h2 class="song-title">Meravigliosa creatura</h2>
+                        <p class="song-singer">Gianna Nannini</p>
+                    </div>
+                    <img src="Meravigliosa creatura.jpeg" alt="Pochette de Meravigliosa creatura" class="song-cover">
+                </div>
+                <div class="song-links">
+                    <a href="https://www.youtube.com/watch?v=SiU6ygjrK5M&list=RDSiU6ygjrK5M&start_radio=1" target="_blank">Écouter la chanson</a>
+                    <a href="https://www.youtube.com/watch?v=XxYseV9lBtk&t=181s" target="_blank">Variante</a>
+                    <a href="https://www.youtube.com/watch?v=BQ1t9jNU8-k&list=RDBQ1t9jNU8-k&start_radio=1" target="_blank">Base musicale</a>
+                </div>
+                <a href="Meravigliosa creatura.pdf" class="lyrics-link" target="_blank">Paroles (PDF)</a>
+            </div>
+
+            <!-- Un’estate al mare -->
+            <div class="song-card">
+                <div class="song-header">
+                    <div class="song-text-info">
+                        <h2 class="song-title">Un’estate al mare</h2>
+                        <p class="song-singer">Giuni Russo</p>
+                    </div>
+                    <img src="Un’estate al mare.jpeg" alt="Pochette de Un’estate al mare" class="song-cover">
+                </div>
+                <div class="song-links">
+                    <a href="https://www.youtube.com/watch?v=aOaW4JT5jog" target="_blank">Écouter la chanson</a>
+                    <a href="https://www.youtube.com/watch?v=btO7d8pKrWs" target="_blank">Base musicale</a>
+                </div>
+                <a href="Un’estate al mare.pdf" class="lyrics-link" target="_blank">Paroles (PDF)</a>
+            </div>
+
+            <!-- Nel blu dipinto di blu -->
+            <div class="song-card">
+                <div class="song-header">
+                    <div class="song-text-info">
+                        <h2 class="song-title">Nel blu dipinto di blu</h2>
+                        <p class="song-singer">Domenico Modugno</p>
+                    </div>
+                    <img src="Nel blu dipinto di blu.jpeg" alt="Pochette de Nel blu dipinto di blu" class="song-cover">
+                </div>
+                <div class="song-links">
+                    <a href="https://www.youtube.com/watch?v=M5qQETERo70" target="_blank">Écouter la chanson</a>
+                    <a href="https://www.youtube.com/watch?v=d9st9LJjI_Q&list=RDd9st9LJjI_Q&start_radio=1" target="_blank">Base musicale</a>
+                </div>
+                <a href="Nel blu dipinto di blu.pdf" class="lyrics-link" target="_blank">Paroles (PDF)</a>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <p>© 2026 Chorale Italienne de l'Association Dante Alighieri | Avec amour et passion pour la musique 🎶</p>
+    </footer>
+</body>
+</html>
